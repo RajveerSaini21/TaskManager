@@ -12,7 +12,5 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByOwnerAndDueDateBetween(User owner, LocalDateTime start, LocalDateTime end);
     List<Task> findByOwnerAndStatus(User owner, Task.Status status);
 
-    // Removed UpdatedAt/CreatedAt queries
-    // Instead, use DueDate
     List<Task> findByOwnerAndStatusAndDueDateBetween(User owner, Task.Status status, LocalDateTime start, LocalDateTime end);
 }

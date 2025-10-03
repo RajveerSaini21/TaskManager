@@ -25,22 +25,16 @@ import java.util.Optional;
 
 public interface EventRepository extends JpaRepository<Event, Long> {
 
-    // Find all events for a specific user
     List<Event> findByOwner(User owner);
 
-    // Find a specific event by its ID and the owner
     Optional<Event> findByIdAndOwner(Long id, User owner);
 
-    // Find events by owner and a category
     List<Event> findByOwnerAndCategory(User owner, String category);
 
-    // Find events by owner within a date/time range
     List<Event> findByOwnerAndEventDateTimeBetween(User owner, LocalDateTime start, LocalDateTime end);
 
-    // Find events by owner and location
     List<Event> findByOwnerAndLocation(User owner, String location);
 
-    // Find events by owner and a reminder
     List<Event> findByOwnerAndReminderMinutesIsNotNull(User owner);
 
 }

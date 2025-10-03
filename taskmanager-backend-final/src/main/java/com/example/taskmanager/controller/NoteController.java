@@ -193,6 +193,7 @@ import com.example.taskmanager.model.Note;
 import com.example.taskmanager.model.User;
 import com.example.taskmanager.repository.NoteRepository;
 import com.example.taskmanager.security.UserDetailsImpl;
+import com.example.taskmanager.validation.NoteValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -223,6 +224,7 @@ public class NoteController {
 
     @PostMapping
     public ResponseEntity<NoteResponse> createNote(@RequestBody NoteRequest request, Authentication authentication) {
+        NoteValidator.validate(request);
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
         User user = userDetails.getUser();
 

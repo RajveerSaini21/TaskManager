@@ -65,6 +65,7 @@ import com.example.taskmanager.model.Event;
 import com.example.taskmanager.model.User;
 import com.example.taskmanager.repository.EventRepository;
 import com.example.taskmanager.repository.UserRepository;
+import com.example.taskmanager.validation.EventValidator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -93,6 +94,7 @@ public class EventController {
 
     @PostMapping
     public ResponseEntity<Event> createEvent(@RequestBody EventRequest request, Authentication authentication) {
+        EventValidator.validate(request);
         User owner = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
